@@ -1,67 +1,382 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
-
 <p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
+  <a href="https://laravel.com" target="_blank">
+    <img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo">
+  </a>
 </p>
 
-## About Laravel
+<h1 align="center">Bulk Email Management Portal</h1>
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+<p align="center">
+  A scalable bulk email management platform built with Laravel for efficient contact management, dynamic email templating, campaign scheduling, and queue-based email delivery.
+</p>
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+<p align="center">
+  <img src="https://img.shields.io/badge/Laravel-12.x-red" alt="Laravel">
+  <img src="https://img.shields.io/badge/PHP-8.x-blue" alt="PHP">
+  <img src="https://img.shields.io/badge/MySQL-Database-orange" alt="MySQL">
+  <img src="https://img.shields.io/badge/Queues-Enabled-success" alt="Queues">
+  <img src="https://img.shields.io/badge/License-MIT-yellow" alt="License">
+</p>
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## About The Project
 
-## Learning Laravel
+This application was developed as part of the **Makes360 Full Stack PHP Team Lead Hiring Assignment**.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+The project demonstrates the design and implementation of a scalable bulk email delivery system capable of handling large recipient lists efficiently while maintaining delivery tracking, failure management, and dynamic personalization.
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+---
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Objective
 
-## Laravel Sponsors
+Build a platform that allows users to:
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+* Upload and manage contacts.
+* Create reusable email templates.
+* Personalize emails using dynamic placeholders.
+* Create and schedule campaigns.
+* Deliver emails using third-party email providers.
+* Maintain logs and delivery reports.
+* Handle large-scale email processing using queues.
 
-### Premium Partners
+---
 
-- **[Vehikl](https://vehikl.com/)**
-- **[Tighten Co.](https://tighten.co)**
-- **[WebReinvent](https://webreinvent.com/)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel/)**
-- **[Cyber-Duck](https://cyber-duck.co.uk)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Jump24](https://jump24.co.uk)**
-- **[Redberry](https://redberry.international/laravel/)**
-- **[Active Logic](https://activelogic.com)**
-- **[byte5](https://byte5.de)**
-- **[OP.GG](https://op.gg)**
+## Features
 
-## Contributing
+### Contact Management
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+* Import contacts via CSV files.
+* Manage contact records.
+* Support dynamic contact fields stored as JSON.
 
-## Code of Conduct
+Example dynamic fields:
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+```text
+{{name}}
+{{city}}
+{{email}}
+{{phone}}
+```
 
-## Security Vulnerabilities
+---
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### Email Template Management
 
-## License
+* Create and edit reusable templates.
+* Support placeholder-based personalization.
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
-"# Bulk-Email-Management" 
+Example Template:
+
+```text
+Hello {{name}},
+
+Welcome to our platform from {{city}}.
+```
+
+Generated Email:
+
+```text
+Hello Sai Sharma,
+
+Welcome to our platform from Mumbai.
+```
+
+---
+
+### Campaign Management
+
+* Create campaigns.
+* Associate campaigns with templates.
+* Schedule campaigns for future delivery.
+* Send campaigns immediately.
+
+Campaign statuses:
+
+* Draft
+* Scheduled
+* Processing
+* Completed
+
+---
+
+### Bulk Email Sending
+
+* Third-party email provider integration.
+* Queue-based asynchronous processing.
+* One email job per recipient.
+* Automatic status updates.
+
+Supported providers:
+
+* SendGrid
+* Amazon SES
+* Mailgun
+
+---
+
+### Logs & Tracking
+
+* Maintain recipient-level delivery statuses.
+* Store provider responses.
+* Record failures and error messages.
+
+Recipient statuses:
+
+* Pending
+* Sent
+* Failed
+
+---
+
+## Application Workflow
+
+```text
+Import Contacts
+        ↓
+Create Email Templates
+        ↓
+Create Campaign
+        ↓
+Send Campaign
+        ↓
+SendCampaignJob
+        ↓
+Retrieve Contacts
+        ↓
+Create Campaign Tracking Records
+        ↓
+Dispatch SendEmailJob
+        ↓
+Replace Dynamic Placeholders
+        ↓
+Send Emails Through Provider
+        ↓
+Update Delivery Status
+        ↓
+Store Email Logs
+```
+
+---
+
+## Queue Architecture
+
+### SendCampaignJob
+
+Responsibilities:
+
+* Retrieve campaign information.
+* Process recipients in chunks.
+* Create tracking records.
+* Dispatch individual email jobs.
+
+---
+
+### SendEmailJob
+
+Responsibilities:
+
+* Retrieve campaign and contact information.
+* Replace template placeholders dynamically.
+* Deliver emails using the configured provider.
+* Update campaign delivery statuses.
+* Store email logs and provider responses.
+
+---
+
+## Database Structure
+
+### Contacts
+
+Stores recipient information.
+
+| Column        | Description            |
+| ------------- | ---------------------- |
+| email         | Recipient Email        |
+| custom_fields | Dynamic recipient data |
+| status        | Active / Inactive      |
+
+---
+
+### Templates
+
+Stores reusable email templates.
+
+| Column  | Description   |
+| ------- | ------------- |
+| name    | Template Name |
+| subject | Email Subject |
+| body    | Email Content |
+
+---
+
+### Campaigns
+
+Stores campaign details.
+
+| Column       | Description             |
+| ------------ | ----------------------- |
+| name         | Campaign Name           |
+| template_id  | Associated Template     |
+| status       | Campaign Status         |
+| scheduled_at | Scheduled Delivery Time |
+
+---
+
+### Campaign Contacts
+
+Tracks delivery status per recipient.
+
+| Column              | Description             |
+| ------------------- | ----------------------- |
+| campaign_id         | Campaign Reference      |
+| contact_id          | Contact Reference       |
+| status              | Pending / Sent / Failed |
+| provider_message_id | Provider Message ID     |
+| error_message       | Failure Reason          |
+| sent_at             | Delivery Timestamp      |
+
+---
+
+### Email Logs
+
+Maintains an audit trail of email activity.
+
+| Column      | Description        |
+| ----------- | ------------------ |
+| campaign_id | Campaign Reference |
+| contact_id  | Contact Reference  |
+| provider    | Email Provider     |
+| status      | Sent / Failed      |
+| response    | Provider Response  |
+
+---
+
+## Technology Stack
+
+### Backend
+
+* Laravel
+* PHP
+* Eloquent ORM
+
+### Database
+
+* MySQL
+
+### Queue System
+
+* Laravel Queues
+* Database Queue Driver
+
+### Frontend
+
+* Blade Templates
+* Tailwind CSS
+
+### Email Providers
+
+* SendGrid
+* Amazon SES
+* Mailgun
+
+---
+
+## Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/your-username/Bulk-Email-Management.git
+cd Bulk-Email-Management
+```
+
+Install dependencies:
+
+```bash
+composer install
+```
+
+Create environment file:
+
+```bash
+cp .env.example .env
+```
+
+Generate application key:
+
+```bash
+php artisan key:generate
+```
+
+Configure database and mail settings in `.env`.
+
+Run migrations:
+
+```bash
+php artisan migrate
+```
+
+Start the queue worker:
+
+```bash
+php artisan queue:work
+```
+
+Run the application:
+
+```bash
+php artisan serve
+```
+
+---
+
+## Environment Configuration
+
+Configure your email provider credentials:
+
+```env
+MAIL_MAILER=smtp
+MAIL_HOST=
+MAIL_PORT=
+MAIL_USERNAME=
+MAIL_PASSWORD=
+MAIL_ENCRYPTION=tls
+MAIL_FROM_ADDRESS=
+MAIL_FROM_NAME="${APP_NAME}"
+```
+
+---
+
+## Scalability Considerations
+
+* Queue-driven email processing.
+* Chunk-based recipient retrieval.
+* Failure tracking and retry capability.
+* Separation of campaign orchestration and email delivery responsibilities.
+* Designed to support 10,000+ email deliveries efficiently.
+
+---
+
+## Future Enhancements
+
+* Email open tracking.
+* Click tracking.
+* Recipient segmentation.
+* Multi-provider failover support.
+* Campaign analytics dashboard.
+* Unsubscribe management.
+* Batch queue processing.
+
+---
+
+## Leadership & Architectural Decisions
+
+The implementation focuses on:
+
+* Clear separation of concerns.
+* Leveraging proven third-party services rather than reinventing infrastructure.
+* Designing for scalability from the outset.
+* Building maintainable and extensible workflows.
+* Maintaining comprehensive delivery auditing.
+
+---
+
